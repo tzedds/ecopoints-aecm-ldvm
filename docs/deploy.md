@@ -13,9 +13,8 @@
 
 ## Fechas de la base de datos
 
-- Creada: 16/11/2026
-- Expira: 16/12/2026
-- **Hacer respaldo antes del 16/12/2026**
+- Respaldo realizado: 29/11/2026 (archivo `ecopoints-respaldo.dump`, fuera del repositorio)
+  Verificado: restaurado en una base de prueba con 2 usuarios, 6 materiales, 14 entregas y 9 registros de puntos.
 
 ## Cómo hacer el respaldo
 
@@ -26,9 +25,11 @@
 ```powershell
 $env:DB_URL = "PEGAR_LA_URL"
 mkdir C:\Users\tzoan\respaldos -Force
-docker run --rm -e DB_URL -v "C:/Users/tzoan/respaldos:/out" postgres:16 sh -c 'pg_dump "$DB_URL" -Fc -f /out/ecopoints-respaldo.dump'
+docker run --rm -e DB_URL -v "C:/Users/tzoan/respaldos:/out" postgres:8 sh -c 'pg_dump "$DB_URL" -Fc -f /out/ecopoints-respaldo.dump'
 Remove-Item Env:DB_URL
 ```
+Al restaurar en un servidor distinto pueden aparecer errores `role "ecopoints" does not exist`.
+Son solo permisos: crear antes el rol (`CREATE ROLE ecopoints;`) o usar `pg_restore --no-privileges`.
 
 El archivo `.dump` queda en `C:\Users\tzoan\respaldos`, fuera del repo.
 
