@@ -14,3 +14,12 @@ INSERT INTO users (name, email, password_hash, role) VALUES
     ('Eli Encargado', 'encargado@ecopoints.test',
         crypt('Demo1234!', gen_salt('bf', 10)), 'manager')
 ON CONFLICT (email) DO NOTHING;
+
+
+-- Participantes de demostración adicionales (contraseña: Demo1234!)
+INSERT INTO users (name, email, password_hash, role) VALUES
+    ('Mariana López',  'mariana@ecopoints.test', crypt('Demo1234!', gen_salt('bf', 10)), 'participant'),
+    ('Carlos Ramírez', 'carlos@ecopoints.test',  crypt('Demo1234!', gen_salt('bf', 10)), 'participant'),
+    ('Sofía Torres',   'sofia@ecopoints.test',   crypt('Demo1234!', gen_salt('bf', 10)), 'participant'),
+    ('Javier Mendoza', 'javier@ecopoints.test',  crypt('Demo1234!', gen_salt('bf', 10)), 'participant')
+ON CONFLICT (email) DO NOTHING;
