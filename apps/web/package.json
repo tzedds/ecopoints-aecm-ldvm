@@ -8,10 +8,15 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "typecheck": "nuxt prepare && nuxt typecheck"
+    "typecheck": "nuxt prepare && nuxt typecheck",
+    "test": "vitest run"
   },
   "devDependencies": {
+    "@nuxt/test-utils": "^4.4.0",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
